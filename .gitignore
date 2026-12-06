@@ -1,0 +1,24 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Android build output
+android/build/
+android/dist/
+android/app/build/
+*.idsig
+*.apk.idsig
+*.keystore
+*.jks
+
+# Local tooling
+node_modules/
+__pycache__/
+*.pyc
+
+# Local scratch
+*.log
+tmp/

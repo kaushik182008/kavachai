@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
+<meta name="theme-color" content="#F1F2EE" id="themeColor">
+<meta name="color-scheme" content="light dark">
+<title>KavachAI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3.2 4.8 6v6.1c0 4.4 3 7.6 7.2 8.7 4.2-1.1 7.2-4.3 7.2-8.7V6L12 3.2Z"/>
+        <path d="m8.9 12.1 2.3 2.3 4-4.5"/>
+      </svg>
+    </span>
+    <span class="wordmark">Kavach<span>AI</span></span>
+  </div>
+  <button class="lang-pill" id="langBtn" aria-haspopup="dialog" aria-label="Language settings">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.4 2.5 3.6 5.4 3.6 8.6S14.4 18.1 12 20.6c-2.4-2.5-3.6-5.4-3.6-8.6S9.6 5.9 12 3.4Z"/>
+    </svg>
+    <span id="langLabel">English</span>
+  </button>
+</header>
+
+<main id="main">
+
+  <!-- ============ CHECK ============ -->
+  <section class="screen is-active" id="screen-check" role="tabpanel" aria-labelledby="tab-check">
+    <div class="pad">
+      <h1 data-i="checkTitle">Check before you pay.</h1>
+      <p class="lede" data-i="checkLede">Paste the message, SMS or call transcript. KavachAI reads it here on your phone and warns you in your language.</p>
+
+      <div class="composer">
+        <div class="composer-head">
+          <span class="composer-label" data-i="messageLabel">Message</span>
+          <div class="composer-tools">
+            <button class="mini" id="pasteBtn" type="button" data-i="paste">Paste</button>
+            <button class="mini" id="clearBtn" type="button" data-i="clear">Clear</button>
+          </div>
+        </div>
+        <label class="sr-only" for="msg" data-i="messageLabel">Message</label>
+        <textarea id="msg" rows="4" maxlength="4000" data-i-ph="msgPlaceholder" placeholder="Paste the message here…"></textarea>
+        <div class="composer-foot">
+          <span id="charCount" class="count">0</span>
+        </div>
+      </div>
+
+      <p class="section-label" data-i="tryOne">Or try one of these</p>
+      <div class="chips" id="chips"></div>
+
+      <div class="cta-dock">
+        <button class="primary" id="checkBtn" type="button">
+          <span data-i="checkCta">Check this message</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/></svg>
+        </button>
+        <p class="privacy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.5"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/></svg>
+          <span data-i="privacy">Nothing leaves this phone.</span>
+        </p>
+      </div>
+
+      <!-- Result -->
+      <section class="result" id="result" hidden aria-live="polite">
+        <div class="lamp-head">
+          <div class="lamp" id="lamp">
+            <svg viewBox="0 0 124 124" aria-hidden="true">
+              <circle class="ring-track" cx="62" cy="62" r="51"/>
+              <circle class="ring-fill" id="ringFill" cx="62" cy="62" r="51"/>
+            </svg>
+            <div class="lamp-core">
+              <span class="score" id="score">0</span><span class="pct">%</span>
+            </div>
+          </div>
+          <div class="verdict">
+            <span class="level" id="level">—</span>
+            <span class="risk-word"><span data-i="risk">Risk</span> <span id="riskNum">0</span>%</span>
+          </div>
+        </div>
+
+        <p class="voice-text" id="voiceText"></p>
+
+        <div class="voice-row">
+          <button class="secondary" id="speakBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4Z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.6a7.6 7.6 0 0 1 0 10.8"/></svg>
+            <span id="speakLabel" data-i="hearWarning">Hear the warning</span>
+          </button>
+          <button class="ghost" id="familyBtn" type="button" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9Z"/></svg>
+            <span id="familyBtnLabel">Alert guardian</span>
+          </button>
+        </div>
+        <div class="voice-status-row">
+          <p class="voice-status" id="voiceStatus"></p>
+          <button class="voice-fix" id="voiceFixBtn" type="button" hidden></button>
+        </div>
+
+        <h2 class="block-title" id="flagsTitle" data-i="whyFlagged">Why this was flagged</h2>
+        <ul class="flags" id="flags"></ul>
+      </section>
+    </div>
+  </section>
+
+  <!-- ============ FAMILY ============ -->
+  <section class="screen" id="screen-family" role="tabpanel" aria-labelledby="tab-family" hidden>
+    <div class="pad">
+      <h1 data-i="familyTitle">Your guardian circle</h1>
+      <p class="lede" data-i="familyLede">One trusted person who gets told the moment something looks wrong.</p>
+
+      <div class="guardian">
+        <div class="avatar" aria-hidden="true">R</div>
+        <div class="guardian-body">
+          <span class="guardian-name">Ramesh</span>
+          <span class="guardian-meta" data-i="guardianMeta">Son · alerts on</span>
+        </div>
+        <span class="dot-live" aria-hidden="true"></span>
+      </div>
+
+      <div class="action-list">
+        <button class="action" id="callBtn" type="button">
+          <span class="action-icon green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 3.8h3l1.6 4-2 1.4a12.5 12.5 0 0 0 6 6l1.4-2 4 1.6v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.2 6a2 2 0 0 1 2-2.2Z"/></svg>
+          </span>
+          <span class="action-text"><span class="action-title" data-i="callAmma">Call Amma now</span><span class="action-sub" data-i="callAmmaSub">Open the dialler with her number</span></span>
+        </button>
+
+        <button class="action" id="blockBtn" type="button">
+          <span class="action-icon red">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m6 18 12-12"/></svg>
+          </span>
+          <span class="action-text"><span class="action-title" data-i="blockNumber">Block this number</span><span class="action-sub" data-i="blockNumberSub">Also hides it from Scam Radar reports</span></span>
+        </button>
+
+        <button class="action" id="pauseBtn" type="button">
+          <span class="action-icon amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="6.5" y="4.5" width="4" height="15" rx="1.4"/><rect x="13.5" y="4.5" width="4" height="15" rx="1.4"/></svg>
+          </span>
+          <span class="action-text"><span class="action-title" id="pauseTitle">Pause payments for 30 minutes</span><span class="action-sub" id="pauseSub">Buys time before any money moves</span></span>
+        </button>
+      </div>
+
+      <div class="status-card" id="pauseCard" hidden>
+        <div class="status-top">
+          <span class="status-kicker" data-i="paymentsPaused">Payments paused</span>
+          <span class="timer" id="pauseTimer">30:00</span>
+        </div>
+        <p class="status-body" data-i="paymentsPausedBody">Nothing can be paid from this phone until the timer ends. Resume only when you are sure.</p>
+        <button class="link-btn" id="resumeBtn" type="button" data-i="resume">Resume payments</button>
+      </div>
+
+      <h2 class="block-title" data-i="recentActions">Recent guardian actions</h2>
+      <ul class="log" id="log"></ul>
+    </div>
+  </section>
+
+  <!-- ============ RADAR ============ -->
+  <section class="screen" id="screen-radar" role="tabpanel" aria-labelledby="tab-radar" hidden>
+    <div class="pad">
+      <h1 data-i="radarTitle">Scam Radar</h1>
+      <p class="lede" data-i="radarLede">What other people are being sent right now. Reports are anonymous.</p>
+
+      <div class="counter-card">
+        <span class="counter" id="radarCount">0</span>
+        <span class="counter-label" data-i="radarCountLabel">scam messages reported this month</span>
+        <div class="radar-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+
+      <button class="primary wide" id="reportBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M12 5l-6 6M12 5l6 6"/></svg>
+        <span data-i="reportCta">Report what you received</span>
+      </button>
+
+      <h2 class="block-title" data-i="recentReports">Recent reports</h2>
+      <ul class="reports" id="reports"></ul>
+      <p class="fineprint" data-i="radarNote">Demo build: counts and reports on this screen are simulated. Scam detection itself runs on this device.</p>
+
+      <div class="help-card">
+        <span class="help-title" data-i="officialHelp">Official help</span>
+        <a class="help-link" href="https://cybercrime.gov.in" target="_blank" rel="noopener">
+          <span data-i="reportCyber">Report on cybercrime.gov.in</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg>
+        </a>
+        <a class="help-link call-link" href="tel:1930">
+          <span data-i="call1930">Call the 1930 helpline</span>
+          <span class="mono">1930</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<nav class="tabbar" role="tablist" aria-label="Sections">
+  <button class="tab is-active" id="tab-check" role="tab" aria-selected="true" aria-controls="screen-check" data-tab="check">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.4 5 6.1v6c0 4.3 2.9 7.4 7 8.5 4.1-1.1 7-4.2 7-8.5v-6L12 3.4Z"/><path d="m9 12 2.2 2.2 4-4.4"/></svg>
+    <span data-i="tabCheck">Check</span>
+  </button>
+  <button class="tab" id="tab-family" role="tab" aria-selected="false" aria-controls="screen-family" data-tab="family">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.2c0-3 2.5-4.8 5.5-4.8s5.5 1.8 5.5 4.8"/><path d="M16 6.2a3 3 0 0 1 0 5.6M17.6 15.2c1.9.5 3.2 1.9 3.2 4"/></svg>
+    <span data-i="tabFamily">Family</span>
+  </button>
+  <button class="tab" id="tab-radar" role="tab" aria-selected="false" aria-controls="screen-radar" data-tab="radar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.2"/><path d="M12 12h.01M12 3.5V6"/></svg>
+    <span data-i="tabRadar">Radar</span>
+  </button>
+</nav>
+
+<!-- Language sheet -->
+<div class="scrim" id="scrim" hidden></div>
+<div class="sheet" id="langSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet-grab" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <h2 id="sheetTitle" data-i="languageTitle">Language</h2>
+    <button class="icon-btn" id="sheetClose" type="button" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="sheet-scroll">
+    <p class="sheet-label" data-i="appLanguage">App language</p>
+    <div class="lang-grid" id="uiLangs"></div>
+    <p class="sheet-label" data-i="warningLanguage">Warning language</p>
+    <div class="voice-note" id="voiceNote" hidden>
+      <p class="voice-note-text" id="voiceNoteText"></p>
+      <div class="voice-note-actions">
+        <button class="voice-fix" id="sheetVoiceFix" type="button" hidden></button>
+        <button class="voice-test" id="voiceTestBtn" type="button" hidden></button>
+      </div>
+    </div>
+    <div class="lang-grid" id="warnLangs"></div>
+    <div class="theme-row">
+      <span data-i="appearance">Appearance</span>
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-theme="auto" class="seg-btn" data-i="themeAuto">Auto</button>
+        <button type="button" data-theme="light" class="seg-btn" data-i="themeLight">Light</button>
+        <button type="button" data-theme="dark" class="seg-btn" data-i="themeDark">Dark</button>
+      </div>
+    </div>
+    <p class="fineprint" data-i="aboutLine">KavachAI is a prototype for Innovate India Hackathon 2026. Detection uses on-device rules; the full version adds a TFLite model, Whisper speech-to-text and all 22 scheduled languages through Bhashini.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
