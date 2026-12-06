@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KavachAI — a little pause. A lot of protection.</title>
+<meta name="description" content="KavachAI is a voice-first digital shield for Indian families. Spot SMS, link, UPI and call scams before you tap, pay or share an OTP.">
+<meta property="og:title" content="KavachAI — a little pause. A lot of protection.">
+<meta property="og:description" content="A voice-first digital shield for Indian families. Built for Innovate India 2026.">
+<meta property="og:image" content="screenshots/web-hero.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #f4fffb;
+    --muted: #a9cec6;
+    --teal: #17b39d;
+    --teal-dark: #0b7c6e;
+    --coral: #ff8b74;
+    --bg: #072622;
+    --card: rgba(255,255,255,.055);
+    --line: rgba(148,226,213,.18);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--ink);
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background:
+      radial-gradient(900px 700px at 78% 10%, rgba(27,160,140,.30), transparent 65%),
+      radial-gradient(700px 600px at 8% 92%, rgba(232,102,79,.14), transparent 60%),
+      linear-gradient(155deg, #072622 0%, #0a302b 55%, #07231f 100%);
+  }
+  .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 28px 0 54px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+  .brand { display: flex; align-items: center; gap: 13px; font-family: 'Manrope'; font-weight: 800; font-size: 25px; letter-spacing: -.5px; }
+  .brand svg { width: 38px; height: 38px; color: var(--teal); }
+  .brand small { display: block; font-family: 'DM Sans'; font-weight: 500; font-size: 11px; letter-spacing: .2px; opacity: .55; margin-top: 1px; }
+  .nav { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    border: 1px solid var(--line); border-radius: 999px; padding: 11px 18px;
+    color: var(--ink); text-decoration: none; font-weight: 600; font-size: 14px;
+    background: rgba(255,255,255,.06); transition: .2s ease;
+  }
+  .btn:hover { background: rgba(255,255,255,.12); transform: translateY(-1px); }
+  .btn.primary { background: var(--coral); border-color: var(--coral); color: #2a0f08; box-shadow: 0 14px 34px rgba(232,102,79,.25); }
+  .btn.primary:hover { background: #ff9d88; }
+  .hero { display: grid; grid-template-columns: 1.04fr .96fr; gap: 42px; align-items: center; margin-top: 58px; }
+  .eyebrow { color: #65d9c8; font-size: 13px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; }
+  h1 { font-family: 'Manrope'; font-size: clamp(42px, 6.2vw, 76px); line-height: .99; letter-spacing: -.045em; margin: 16px 0 0; }
+  h1 em { font-style: normal; color: var(--coral); }
+  .lead { color: var(--muted); font-size: clamp(18px, 2vw, 21px); line-height: 1.5; margin: 22px 0 0; max-width: 540px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 24px; }
+  .chip { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 8px 13px; font-size: 13px; color: #d7f3ec; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .video-card { border: 1px solid var(--line); background: rgba(255,255,255,.05); border-radius: 24px; padding: 12px; box-shadow: 0 30px 70px rgba(0,0,0,.35); }
+  .video-card video { width: 100%; display: block; border-radius: 16px; background: #041714; aspect-ratio: 16/9; }
+  .video-card p { margin: 11px 6px 4px; color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .video-card a { color: #9be8da; text-decoration: none; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 46px; }
+  .card { border: 1px solid var(--line); background: var(--card); border-radius: 18px; padding: 20px; }
+  .card b { display: block; font-family: 'Manrope'; font-size: 17px; letter-spacing: -.02em; }
+  .card span { display: block; color: var(--muted); font-size: 14px; line-height: 1.5; margin-top: 7px; }
+  .card i { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; background: rgba(23,179,157,.14); color: #6de3d0; font-style: normal; margin-bottom: 13px; }
+  .shots { display: grid; grid-template-columns: 1.25fr .75fr; gap: 14px; margin-top: 14px; }
+  .shots img { width: 100%; display: block; border-radius: 18px; border: 1px solid var(--line); }
+  footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: #7fb1a6; font-size: 13px; margin-top: 44px; padding-top: 18px; border-top: 1px solid rgba(148,226,213,.12); }
+  footer a { color: #9be8da; text-decoration: none; }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 28px; margin-top: 36px; }
+    .grid { grid-template-columns: 1fr; }
+    .shots { grid-template-columns: 1fr; }
+    .nav .btn.ghost { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.2 20 5v5.4c0 4.9-3.3 8.4-8 10.7-4.7-2.3-8-5.8-8-10.7V5l8-2.8Z" fill="currentColor"/><path d="m8.6 12 2.3 2.3 4.5-4.8" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div>KavachAI<small>A little pause. A lot of protection.</small></div>
+    </div>
+    <nav class="nav">
+      <a class="btn ghost" href="https://github.com/kaushik182008/kavachai" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn primary" href="https://artifact-website-importer.lovable.app" target="_blank" rel="noopener">Open live demo</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Innovate India 2026 · Cybersecurity</div>
+        <h1>Scams are getting <em>smarter.</em></h1>
+        <p class="lead">KavachAI is a voice-first digital shield for Indian families. Paste any SMS, link, UPI request or call transcript — get a clear verdict, the exact phrases that gave it away, and a spoken warning in your language.</p>
+        <div class="chips">
+          <span class="chip">13 warning languages</span>
+          <span class="chip">On-device checks</span>
+          <span class="chip">Family SOS</span>
+          <span class="chip">Works offline</span>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="demo/KavachAI-demo-720p.mp4">Watch the 55-second demo</a>
+          <a class="btn" href="https://github.com/kaushik182008/kavachai/raw/main/releases/KavachAI-1.1.0.apk">Download Android APK</a>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <video controls playsinline preload="metadata" poster="screenshots/web-check.png">
+          <source src="demo/KavachAI-demo-720p.mp4" type="video/mp4">
+          Your browser does not support the video tag. <a href="demo/KavachAI-demo-720p.mp4">Download the MP4</a>.
+        </video>
+        <p><span>1 min · 720p · no audio autoplay</span><a href="https://github.com/kaushik182008/kavachai" target="_blank" rel="noopener">View source →</a></p>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Highlights">
+      <div class="card"><i>◈</i><b>Explainable verdicts</b><span>See the risk score, the scam pattern and the exact phrases that triggered it — not a black box.</span></div>
+      <div class="card"><i>✆</i><b>Family SOS</b><span>Call a trusted person or prepare an SMS with the scam context. Help is one tap away.</span></div>
+      <div class="card"><i>◉</i><b>Private by design</b><span>No message uploads, no payment access, no account. The Android app ships 39 warning recordings.</span></div>
+    </section>
+
+    <section class="shots" aria-label="Screenshots">
+      <img src="screenshots/web-hero.png" alt="KavachAI web experience">
+      <img src="screenshots/phone-home.png" alt="KavachAI on a phone">
+    </section>
+
+    <footer>
+      <span>KavachAI · built for Innovate India 2026</span>
+      <span><a href="https://github.com/kaushik182008/kavachai">GitHub</a> · <a href="https://artifact-website-importer.lovable.app">Live demo</a> · <a href="https://github.com/kaushik182008/kavachai/blob/main/docs/PRIVACY.md">Privacy</a></span>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

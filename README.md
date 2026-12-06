@@ -4,7 +4,7 @@
 
 **A voice-first digital shield for Indian families.** KavachAI helps teenagers and elders spot SMS, link, UPI and call scams *before* they tap, pay or share an OTP — in the languages families actually speak.
 
-[**Live web demo**](https://artifact-website-importer.lovable.app) · [**Watch the 55-second demo**](https://qu.ax/EE2U8) · [**Download the Android APK**](releases/KavachAI-1.1.0.apk)
+[**Live web demo**](https://artifact-website-importer.lovable.app) · [**Watch the 55-second demo**](https://qu.ax/EE2U8) · [**Download the Android APK**](releases/KavachAI-1.1.0.apk) · [**GitHub**](https://github.com/kaushik182008/kavachai)
 
 ![KavachAI — Your family's digital shield](docs/screenshots/web-hero.png)
 

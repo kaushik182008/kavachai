@@ -1,13 +1,13 @@
 # Innovate India 2026 — submission sheet
 
-Copy these values into the Round 2 form. Replace `<GITHUB_OWNER>` after the repository is published.
+Copy these values into the Round 2 form.
 
 ## Core fields
 
 | Field | Value |
 |---|---|
 | **Project name** | KavachAI |
-| **GitHub Repository Link** | `https://github.com/<GITHUB_OWNER>/kavachai` |
+| **GitHub Repository Link** | `https://github.com/kaushik182008/kavachai` |
 | **Live Project / Deployed Website Link** | `https://artifact-website-importer.lovable.app` |
 | **Project Demo Video Link** | `https://qu.ax/EE2U8` |
 | **Project Category / Domain** | **Cybersecurity & Digital Safety** |
