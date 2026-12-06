@@ -9,7 +9,7 @@ Copy these values into the Round 2 form.
 | **Project name** | KavachAI |
 | **GitHub Repository Link** | `https://github.com/kaushik182008/kavachai` |
 | **Live Project / Deployed Website Link** | `https://artifact-website-importer.lovable.app` |
-| **Project Demo Video Link** | `https://qu.ax/EE2U8` |
+| **Project Demo Video Link** | `https://kaushik182008.github.io/kavachai/demo/KavachAI-demo-720p.mp4` |
 | **Project Category / Domain** | **Cybersecurity & Digital Safety** |
 | **Secondary theme (if allowed)** | Social Impact & Accessibility |
 
@@ -38,7 +38,7 @@ React 19 · TypeScript · TanStack Start · TanStack Router · Vite · Tailwind 
 ## Links for judges
 
 - **Live demo:** https://artifact-website-importer.lovable.app
-- **Demo video:** https://qu.ax/EE2U8
+- **Demo video:** https://kaushik182008.github.io/kavachai/demo/KavachAI-demo-720p.mp4 (backup: https://qu.ax/EE2U8)
 - **APK:** `releases/KavachAI-1.1.0.apk` in the GitHub repository
 - **Architecture:** `docs/ARCHITECTURE.md`
 - **Privacy:** `docs/PRIVACY.md`
@@ -54,4 +54,4 @@ React 19 · TypeScript · TanStack Start · TanStack Router · Vite · Tailwind 
 
 ## If the form insists on Google Drive / YouTube
 
-The MP4 is public and downloadable at https://qu.ax/EE2U8. If the field rejects a non-Google link, upload [`demo/KavachAI-demo-720p.mp4`](../demo/KavachAI-demo-720p.mp4) to Google Drive or YouTube and use that link. The file is 4.2 MB, 1280×720, 54 seconds, H.264/AAC, and plays in any browser.
+The MP4 is public at https://kaushik182008.github.io/kavachai/demo/KavachAI-demo-720p.mp4 (backup: https://qu.ax/EE2U8). If the field rejects a non-Google link, download [`demo/KavachAI-demo-720p.mp4`](../demo/KavachAI-demo-720p.mp4) and upload it to Google Drive or YouTube. The file is 4.2 MB, 1280×720, 54 seconds, H.264/AAC, and plays in any browser.

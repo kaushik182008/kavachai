@@ -4,7 +4,7 @@
 
 **A voice-first digital shield for Indian families.** KavachAI helps teenagers and elders spot SMS, link, UPI and call scams *before* they tap, pay or share an OTP — in the languages families actually speak.
 
-[**Live web demo**](https://artifact-website-importer.lovable.app) · [**Watch the 55-second demo**](https://qu.ax/EE2U8) · [**Download the Android APK**](releases/KavachAI-1.1.0.apk) · [**GitHub**](https://github.com/kaushik182008/kavachai)
+[**Live web demo**](https://artifact-website-importer.lovable.app) · [**Watch the 55-second demo**](https://kaushik182008.github.io/kavachai/demo/KavachAI-demo-720p.mp4) · [**Download the Android APK**](releases/KavachAI-1.1.0.apk) · [**GitHub**](https://github.com/kaushik182008/kavachai)
 
 ![KavachAI — Your family's digital shield](docs/screenshots/web-hero.png)
 
@@ -43,7 +43,7 @@ Money Rescue, App Defence, Disconnect Guide, Scam Radar and a multilingual inter
 |---|---|---|
 | ![Mobile home](docs/screenshots/phone-home.png) | ![Hindi interface](docs/screenshots/web-hindi.png) | ![Phone check](docs/screenshots/phone-check.png) |
 
-> **Demo video:** [qu.ax/EE2U8](https://qu.ax/EE2U8) · **1080p file:** [`demo/KavachAI-demo-720p.mp4`](demo/KavachAI-demo-720p.mp4)
+> **Demo video:** [kaushik182008.github.io/kavachai/demo/KavachAI-demo-720p.mp4](https://kaushik182008.github.io/kavachai/demo/KavachAI-demo-720p.mp4) · **Backup:** [qu.ax/EE2U8](https://qu.ax/EE2U8) · **Local file:** [`demo/KavachAI-demo-720p.mp4`](demo/KavachAI-demo-720p.mp4)
 
 ## How it works
 
@@ -171,7 +171,7 @@ Read the full [privacy note](docs/PRIVACY.md).
 - **Category:** Cybersecurity & Digital Safety
 - **Secondary theme:** Social Impact & Accessibility
 - **Live demo:** https://artifact-website-importer.lovable.app
-- **Demo video:** https://qu.ax/EE2U8
+- **Demo video:** https://kaushik182008.github.io/kavachai/demo/KavachAI-demo-720p.mp4
 
 ## License
 
